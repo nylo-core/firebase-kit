@@ -1,3 +1,14 @@
+## 1.2.1 - 2026-08-02
+
+### Changed
+- Bump `firebase_core` to `^4.12.1`
+- Bump `firebase_messaging` to `^16.4.3`
+- Bump `firebase_analytics` to `^12.4.5`
+- Bump `firebase_crashlytics` to `^5.2.6`
+- Bump `firebase_auth` to `^6.5.6`
+- Bump `cloud_firestore` to `^6.7.1`
+- Bump `firebase_core_platform_interface` to `^8.0.0`
+
 ## 1.2.0 - 2026-06-22
 
 ### Changed
