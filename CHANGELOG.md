@@ -1,3 +1,15 @@
+## 1.2.2 - 2026-09-07
+
+### Changed
+- Bump `firebase_core` to `^4.14.0`
+- Bump `firebase_messaging` to `^16.6.0`
+- Bump `firebase_analytics` to `^12.5.0`
+- Bump `firebase_crashlytics` to `^5.3.0`
+- Bump `firebase_auth` to `^6.6.1`
+- Bump `cloud_firestore` to `^6.9.0`
+- Bump `firebase_core_platform_interface` to `^8.1.1`
+- Exclude `build/**` from static analysis
+
 ## 1.2.1 - 2026-08-02
 
 ### Changed
