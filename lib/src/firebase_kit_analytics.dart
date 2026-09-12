@@ -68,7 +68,7 @@ class FirebaseKitAnalytics extends FirebaseKitService {
 
     // Set user properties
     if (userProperties != null) {
-      for (final entry in userProperties!.entries) {
+      for (final MapEntry<String, String> entry in userProperties!.entries) {
         await analytics.setUserProperty(name: entry.key, value: entry.value);
       }
     }

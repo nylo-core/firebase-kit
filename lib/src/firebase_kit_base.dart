@@ -128,7 +128,7 @@ class FirebaseKit extends Runnable {
       _isInitialized = true;
       FirebaseKitLogger.info('Firebase initialized successfully');
 
-      for (final service in services) {
+      for (final FirebaseKitService service in services) {
         try {
           await service.onInit();
           FirebaseKitLogger.debug('${service.serviceName} initialized');
@@ -151,7 +151,7 @@ class FirebaseKit extends Runnable {
 
   @override
   Future<void> onReady() async {
-    for (final service in services) {
+    for (final FirebaseKitService service in services) {
       try {
         await service.onReady();
       } catch (e) {
@@ -164,7 +164,7 @@ class FirebaseKit extends Runnable {
   Future<void> onAppReady() async {
     if (!_isInitialized) return;
 
-    for (final service in services) {
+    for (final FirebaseKitService service in services) {
       try {
         await service.onAppReady();
       } catch (e) {
@@ -181,11 +181,7 @@ class FirebaseKit extends Runnable {
   /// final messaging = firebase.getService<FirebaseKitMessaging>();
   /// ```
   T? getService<T extends FirebaseKitService>() {
-    try {
-      return services.firstWhere((s) => s is T) as T;
-    } catch (_) {
-      return null;
-    }
+    return services.whereType<T>().firstOrNull;
   }
 
   /// Check if a service is registered.

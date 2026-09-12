@@ -10,7 +10,7 @@ void main() {
   group('FirebaseKit', () {
     group('init()', () {
       test('creates instance successfully', () async {
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [],
         );
@@ -20,7 +20,7 @@ void main() {
       });
 
       test('stores options correctly', () async {
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [],
         );
@@ -32,7 +32,7 @@ void main() {
         final service1 = MockFirebaseKitService();
         final service2 = AnotherMockService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [service1, service2],
         );
@@ -41,7 +41,7 @@ void main() {
       });
 
       test('stores condition function', () async {
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           condition: () => true,
         );
@@ -50,7 +50,7 @@ void main() {
       });
 
       test('stores custom name', () async {
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           name: 'CustomApp',
         );
@@ -61,7 +61,7 @@ void main() {
 
     group('onInit()', () {
       test('initializes Firebase Core', () async {
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [],
         );
@@ -76,7 +76,7 @@ void main() {
         final service1 = MockFirebaseKitService();
         final service2 = MockFirebaseKitService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [service1, service2],
         );
@@ -90,7 +90,7 @@ void main() {
       test('condition returning false skips initialization', () async {
         final service = MockFirebaseKitService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [service],
           condition: () => false,
@@ -107,7 +107,7 @@ void main() {
         final failingService = MockFirebaseKitService(shouldThrowOnInit: true);
         final successService = MockFirebaseKitService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [failingService, successService],
         );
@@ -124,7 +124,7 @@ void main() {
         final service1 = MockFirebaseKitService();
         final service2 = MockFirebaseKitService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [service1, service2],
         );
@@ -140,7 +140,7 @@ void main() {
         final failingService = MockFirebaseKitService(shouldThrowOnReady: true);
         final successService = MockFirebaseKitService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [failingService, successService],
         );
@@ -157,7 +157,7 @@ void main() {
         final service1 = MockFirebaseKitService();
         final service2 = MockFirebaseKitService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [service1, service2],
         );
@@ -172,7 +172,7 @@ void main() {
       test('skips if not initialized', () async {
         final service = MockFirebaseKitService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [service],
           condition: () => false,
@@ -191,7 +191,7 @@ void main() {
             MockFirebaseKitService(shouldThrowOnAppReady: true);
         final successService = MockFirebaseKitService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [failingService, successService],
         );
@@ -208,24 +208,26 @@ void main() {
         final mockService = MockFirebaseKitService();
         final anotherService = AnotherMockService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [mockService, anotherService],
         );
 
-        final retrieved = firebaseKit.getService<MockFirebaseKitService>();
+        final MockFirebaseKitService? retrieved =
+            firebaseKit.getService<MockFirebaseKitService>();
 
         expect(retrieved, isNotNull);
         expect(retrieved, equals(mockService));
       });
 
       test('returns null for missing service', () async {
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [],
         );
 
-        final retrieved = firebaseKit.getService<MockFirebaseKitService>();
+        final MockFirebaseKitService? retrieved =
+            firebaseKit.getService<MockFirebaseKitService>();
 
         expect(retrieved, isNull);
       });
@@ -234,12 +236,13 @@ void main() {
         final service1 = MockFirebaseKitService(customName: 'First');
         final service2 = MockFirebaseKitService(customName: 'Second');
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [service1, service2],
         );
 
-        final retrieved = firebaseKit.getService<MockFirebaseKitService>();
+        final MockFirebaseKitService? retrieved =
+            firebaseKit.getService<MockFirebaseKitService>();
 
         expect(retrieved, equals(service1));
         expect(retrieved?.serviceName, equals('First'));
@@ -250,7 +253,7 @@ void main() {
       test('returns true when service exists', () async {
         final mockService = MockFirebaseKitService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [mockService],
         );
@@ -259,7 +262,7 @@ void main() {
       });
 
       test('returns false when service does not exist', () async {
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [],
         );
@@ -270,7 +273,7 @@ void main() {
 
     group('isInitialized', () {
       test('is false before onInit()', () async {
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [],
         );
@@ -279,7 +282,7 @@ void main() {
       });
 
       test('is true after successful onInit()', () async {
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [],
         );
@@ -290,7 +293,7 @@ void main() {
       });
 
       test('is false when condition returns false', () async {
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [],
           condition: () => false,
@@ -304,7 +307,7 @@ void main() {
 
     group('serviceName', () {
       test('returns "FirebaseKit"', () async {
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [],
         );
@@ -317,7 +320,7 @@ void main() {
       test('onInit is called before onReady and onAppReady', () async {
         final service = MockFirebaseKitService();
 
-        final firebaseKit = await FirebaseKit.init(
+        final FirebaseKit firebaseKit = await FirebaseKit.init(
           testFirebaseOptions,
           services: [service],
         );

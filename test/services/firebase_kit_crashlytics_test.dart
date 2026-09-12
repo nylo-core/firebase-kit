@@ -49,7 +49,7 @@ void main() {
       });
 
       test('can set multiple custom keys', () {
-        final keys = {
+        final Map<String, Object> keys = {
           'app_version': '1.0.0',
           'build_number': 42,
           'environment': 'production',
@@ -59,7 +59,7 @@ void main() {
       });
 
       test('custom keys can have different value types', () {
-        final keys = {
+        final Map<String, Object> keys = {
           'string_key': 'value',
           'int_key': 123,
           'double_key': 1.5,

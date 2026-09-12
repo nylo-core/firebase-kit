@@ -65,20 +65,23 @@ class FirebaseKitFirestore extends FirebaseKitService {
 
   /// Get all documents from a collection.
   Future<List<Map<String, dynamic>>> getAll(String path) async {
-    final snapshot = await collection(path).get();
+    final QuerySnapshot<Map<String, dynamic>> snapshot =
+        await collection(path).get();
     return snapshot.docs.map((doc) => {'id': doc.id, ...doc.data()}).toList();
   }
 
   /// Get a single document by ID.
   Future<Map<String, dynamic>?> getById(String path, String id) async {
-    final snapshot = await collection(path).doc(id).get();
+    final DocumentSnapshot<Map<String, dynamic>> snapshot =
+        await collection(path).doc(id).get();
     if (!snapshot.exists) return null;
     return {'id': snapshot.id, ...snapshot.data()!};
   }
 
   /// Add a document to a collection.
   Future<String> add(String path, Map<String, dynamic> data) async {
-    final docRef = await collection(path).add(data);
+    final DocumentReference<Map<String, dynamic>> docRef =
+        await collection(path).add(data);
     return docRef.id;
   }
 
@@ -115,7 +118,7 @@ class FirebaseKitFirestore extends FirebaseKitService {
 
     // Apply where clauses
     if (where != null) {
-      for (final filter in where) {
+      for (final QueryFilter filter in where) {
         query = _applyFilter(query, filter);
       }
     }
@@ -135,7 +138,7 @@ class FirebaseKitFirestore extends FirebaseKitService {
       query = query.limit(limit);
     }
 
-    final snapshot = await query.get();
+    final QuerySnapshot<Map<String, dynamic>> snapshot = await query.get();
     return snapshot.docs.map((doc) => {'id': doc.id, ...doc.data()}).toList();
   }
 
@@ -191,7 +194,7 @@ class FirebaseKitFirestore extends FirebaseKitService {
   Future<void> batch(
     Future<void> Function(WriteBatch batch) operations,
   ) async {
-    final batch = firestore.batch();
+    final WriteBatch batch = firestore.batch();
     await operations(batch);
     await batch.commit();
   }

@@ -56,7 +56,7 @@ void main() {
       });
 
       test('accepts default event parameters map', () {
-        final params = {'version': '2.0', 'build': 123};
+        final Map<String, Object> params = {'version': '2.0', 'build': 123};
         final analytics = FirebaseKitAnalytics(defaultEventParameters: params);
         expect(analytics.defaultEventParameters, equals(params));
       });

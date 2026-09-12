@@ -1,10 +1,15 @@
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+
 analyzer:
   exclude:
     - build/**
-include: package:flutter_lints/flutter.yaml
 
-linter:
-  rules:
-    - prefer_const_constructors
-    - prefer_const_literals_to_create_immutables
-    - avoid_print
+include: package:vibe_check/nylo.yaml
+plugins:
+  vibe_check:
+    version: ^1.0.1
+    diagnostics:
+      swallowed_exception: warning
+      redundant_null_check: true
+      inline_async_in_builder: true

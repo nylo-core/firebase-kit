@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'firebase_kit_service.dart';
 import 'firebase_kit_logger.dart';
 
@@ -51,12 +52,12 @@ class FirebaseKitAuth extends FirebaseKitService {
   Future<void> onInit() async {
     _auth = FirebaseAuth.instance;
 
-    // Set persistence (web only)
-    if (!persistSession) {
+    // Set persistence (web only - native platforms throw UnimplementedError)
+    if (!persistSession && kIsWeb) {
       try {
         await auth.setPersistence(Persistence.NONE);
-      } catch (_) {
-        // setPersistence throws on native platforms, which is expected
+      } catch (e) {
+        FirebaseKitLogger.error('Failed to disable auth persistence: $e');
       }
     }
 

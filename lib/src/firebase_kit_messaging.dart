@@ -125,7 +125,7 @@ class FirebaseKitMessaging extends FirebaseKitService {
 
     // Subscribe to topics
     if (subscribeToTopics != null) {
-      for (final topic in subscribeToTopics!) {
+      for (final String topic in subscribeToTopics!) {
         await subscribeToTopic(topic);
       }
     }
@@ -163,7 +163,7 @@ class FirebaseKitMessaging extends FirebaseKitService {
     bool sound = true,
     Future<void> Function(String token)? onAuthorized,
   }) async {
-    final settings = await messaging.requestPermission(
+    final NotificationSettings settings = await messaging.requestPermission(
       alert: alert,
       announcement: announcement,
       badge: badge,
@@ -173,10 +173,11 @@ class FirebaseKitMessaging extends FirebaseKitService {
       sound: sound,
     );
 
-    final callback = onAuthorized ?? this.onAuthorized;
+    final Future<void> Function(String token)? callback =
+        onAuthorized ?? this.onAuthorized;
     if (settings.authorizationStatus == AuthorizationStatus.authorized ||
         settings.authorizationStatus == AuthorizationStatus.provisional) {
-      final token = await messaging.getToken();
+      final String? token = await messaging.getToken();
       _token = token;
       if (token != null && callback != null) {
         await callback(token);
@@ -255,7 +256,7 @@ class FirebaseKitMessaging extends FirebaseKitService {
     bool provisional = false,
     bool sound = true,
   }) async {
-    final messaging = FirebaseMessaging.instance;
+    final FirebaseMessaging messaging = FirebaseMessaging.instance;
 
     await messaging.requestPermission(
       alert: alert,
@@ -267,7 +268,7 @@ class FirebaseKitMessaging extends FirebaseKitService {
       sound: sound,
     );
 
-    final token = await messaging.getToken();
+    final String? token = await messaging.getToken();
     if (token != null) {
       await onToken(token);
     }

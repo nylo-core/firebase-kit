@@ -50,7 +50,7 @@ Future<void> authExample() async {
   }
 
   // Sign in with email and password
-  final userCredential = await auth.signInWithEmailAndPassword(
+  final UserCredential userCredential = await auth.signInWithEmailAndPassword(
     email: 'user@example.com',
     password: 'password123',
   );
@@ -76,7 +76,8 @@ Future<void> authExample() async {
 // ============================================================================
 
 Future<void> analyticsExample() async {
-  final analytics = FirebaseKit.service<FirebaseKitAnalytics>();
+  final FirebaseKitAnalytics? analytics =
+      FirebaseKit.service<FirebaseKitAnalytics>();
 
   if (analytics == null) {
     print('FirebaseKitAnalytics service not initialized.');
@@ -102,7 +103,7 @@ Future<void> analyticsExample() async {
   );
 
   // Get navigator observer for automatic screen tracking
-  final observer = analytics.observer;
+  final FirebaseAnalyticsObserver? observer = analytics.observer;
   print('Navigator observer: $observer');
 }
 
@@ -111,7 +112,8 @@ Future<void> analyticsExample() async {
 // ============================================================================
 
 Future<void> crashlyticsExample() async {
-  final crashlytics = FirebaseKit.service<FirebaseKitCrashlytics>();
+  final FirebaseKitCrashlytics? crashlytics =
+      FirebaseKit.service<FirebaseKitCrashlytics>();
 
   if (crashlytics == null) {
     print('FirebaseKitCrashlytics service not initialized.');
@@ -137,7 +139,8 @@ Future<void> crashlyticsExample() async {
 // ============================================================================
 
 Future<void> firestoreExample() async {
-  final firestore = FirebaseKit.service<FirebaseKitFirestore>();
+  final FirebaseKitFirestore? firestore =
+      FirebaseKit.service<FirebaseKitFirestore>();
 
   if (firestore == null) {
     print('FirebaseKitFirestore service not initialized.');
@@ -145,7 +148,7 @@ Future<void> firestoreExample() async {
   }
 
   // Add a document
-  final docId = await firestore.add('users', {
+  final String docId = await firestore.add('users', {
     'name': 'John Doe',
     'email': 'john@example.com',
     'createdAt': DateTime.now().toIso8601String(),
@@ -153,7 +156,7 @@ Future<void> firestoreExample() async {
   print('Added document: $docId');
 
   // Query documents with filters
-  final users = await firestore.query(
+  final List<Map<String, dynamic>> users = await firestore.query(
     'users',
     where: [
       QueryFilter.equals('name', 'John Doe'),
@@ -162,7 +165,7 @@ Future<void> firestoreExample() async {
   print('Found ${users.length} users');
 
   // Get all documents
-  final allUsers = await firestore.getAll('users');
+  final List<Map<String, dynamic>> allUsers = await firestore.getAll('users');
   print('Total users: ${allUsers.length}');
 
   // Update a document
@@ -177,7 +180,8 @@ Future<void> firestoreExample() async {
 // ============================================================================
 
 Future<void> messagingExample() async {
-  final messaging = FirebaseKit.service<FirebaseKitMessaging>();
+  final FirebaseKitMessaging? messaging =
+      FirebaseKit.service<FirebaseKitMessaging>();
 
   if (messaging == null) {
     print('FirebaseKitMessaging service not initialized.');
@@ -185,7 +189,7 @@ Future<void> messagingExample() async {
   }
 
   // Get FCM token
-  final token = messaging.token;
+  final String? token = messaging.token;
   print('FCM Token: $token');
 
   // Request permission (if not auto-requested during init)

@@ -65,7 +65,7 @@ class FirebaseKitCrashlytics extends FirebaseKitService {
 
     // Set custom keys
     if (customKeys != null) {
-      for (final entry in customKeys!.entries) {
+      for (final MapEntry<String, dynamic> entry in customKeys!.entries) {
         await crashlytics.setCustomKey(entry.key, entry.value);
       }
     }

@@ -1,3 +1,13 @@
+## 1.2.3 - 2026-09-12
+
+### Fixed
+- `FirebaseKitAuth`: log failures to disable session persistence on web instead of silently ignoring them, and skip the unsupported `setPersistence` call on native platforms
+
+### Changed
+- `FirebaseKit.getService<T>()`: return `null` for a missing service without throwing and catching an exception internally
+- Add explicit types to local variables whose type is not obvious from their initializer
+- Add the `vibe_check` analyzer plugin, using its Nylo preset with `swallowed_exception`, `redundant_null_check` and `inline_async_in_builder` enabled
+
 ## 1.2.2 - 2026-09-07
 
 ### Changed
