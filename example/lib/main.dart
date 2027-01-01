@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_print
 
 import 'package:firebase_kit/firebase_kit.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // TODO: Generate this file by running: flutterfire configure
 // import 'firebase_options.dart';
@@ -30,9 +30,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: Scaffold(
-        body: Center(child: Text('Firebase Kit Example')),
-      ),
+      home: Scaffold(body: Center(child: Text('Firebase Kit Example'))),
     );
   }
 }
@@ -85,10 +83,10 @@ Future<void> analyticsExample() async {
   }
 
   // Log a custom event
-  await analytics.logEvent(name: 'button_clicked', parameters: {
-    'button_id': 'submit_form',
-    'screen': 'home',
-  });
+  await analytics.logEvent(
+    name: 'button_clicked',
+    parameters: {'button_id': 'submit_form', 'screen': 'home'},
+  );
 
   // Set current screen
   await analytics.setCurrentScreen(screenName: 'HomeScreen');
@@ -97,10 +95,7 @@ Future<void> analyticsExample() async {
   await analytics.logLogin(loginMethod: 'email');
 
   // Log purchase event
-  await analytics.logPurchase(
-    currency: 'USD',
-    value: 9.99,
-  );
+  await analytics.logPurchase(currency: 'USD', value: 9.99);
 
   // Get navigator observer for automatic screen tracking
   final FirebaseAnalyticsObserver? observer = analytics.observer;
@@ -158,9 +153,7 @@ Future<void> firestoreExample() async {
   // Query documents with filters
   final List<Map<String, dynamic>> users = await firestore.query(
     'users',
-    where: [
-      QueryFilter.equals('name', 'John Doe'),
-    ],
+    where: [QueryFilter.equals('name', 'John Doe')],
   );
   print('Found ${users.length} users');
 
