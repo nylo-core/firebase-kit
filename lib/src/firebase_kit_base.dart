@@ -116,15 +116,13 @@ class FirebaseKit extends Runnable {
   Future<void> onInit() async {
     if (condition != null && !condition!()) {
       FirebaseKitLogger.info(
-          'Firebase initialization skipped (condition returned false)');
+        'Firebase initialization skipped (condition returned false)',
+      );
       return;
     }
 
     try {
-      _app = await Firebase.initializeApp(
-        name: name,
-        options: options,
-      );
+      _app = await Firebase.initializeApp(name: name, options: options);
       _isInitialized = true;
       FirebaseKitLogger.info('Firebase initialized successfully');
 
@@ -134,7 +132,8 @@ class FirebaseKit extends Runnable {
           FirebaseKitLogger.debug('${service.serviceName} initialized');
         } catch (e, stackTrace) {
           FirebaseKitLogger.error(
-              'Failed to initialize ${service.serviceName}: $e');
+            'Failed to initialize ${service.serviceName}: $e',
+          );
           if (kDebugMode) {
             FirebaseKitLogger.error(stackTrace.toString());
           }

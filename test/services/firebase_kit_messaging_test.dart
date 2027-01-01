@@ -30,7 +30,9 @@ void main() {
         expect(messaging.autoRequestPermission, isFalse);
         expect(messaging.subscribeToTopics, equals(['news', 'offers']));
         expect(
-            messaging.initialMessageDelay, equals(const Duration(seconds: 1)));
+          messaging.initialMessageDelay,
+          equals(const Duration(seconds: 1)),
+        );
       });
 
       test('accepts token callback', () async {
@@ -89,8 +91,10 @@ void main() {
 
       test('initialMessageDelay has default value', () {
         final messaging = FirebaseKitMessaging();
-        expect(messaging.initialMessageDelay,
-            equals(const Duration(milliseconds: 500)));
+        expect(
+          messaging.initialMessageDelay,
+          equals(const Duration(milliseconds: 500)),
+        );
       });
     });
   });

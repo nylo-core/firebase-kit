@@ -135,10 +135,7 @@ class FirebaseKitAuth extends FirebaseKitService {
   }
 
   /// Update user profile.
-  Future<void> updateProfile({
-    String? displayName,
-    String? photoURL,
-  }) async {
+  Future<void> updateProfile({String? displayName, String? photoURL}) async {
     await currentUser?.updateDisplayName(displayName);
     await currentUser?.updatePhotoURL(photoURL);
   }

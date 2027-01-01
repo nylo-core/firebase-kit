@@ -156,7 +156,9 @@ void main() {
       expect(QueryOperator.values, contains(QueryOperator.isLessThanOrEqualTo));
       expect(QueryOperator.values, contains(QueryOperator.isGreaterThan));
       expect(
-          QueryOperator.values, contains(QueryOperator.isGreaterThanOrEqualTo));
+        QueryOperator.values,
+        contains(QueryOperator.isGreaterThanOrEqualTo),
+      );
       expect(QueryOperator.values, contains(QueryOperator.arrayContains));
       expect(QueryOperator.values, contains(QueryOperator.arrayContainsAny));
       expect(QueryOperator.values, contains(QueryOperator.whereIn));

@@ -28,7 +28,9 @@ void main() {
 
         expect(analytics.enableAutoTracking, isFalse);
         expect(
-            analytics.defaultEventParameters, equals({'app_version': '1.0.0'}));
+          analytics.defaultEventParameters,
+          equals({'app_version': '1.0.0'}),
+        );
         expect(analytics.userId, equals('user-123'));
         expect(analytics.userProperties, equals({'subscription': 'premium'}));
       });

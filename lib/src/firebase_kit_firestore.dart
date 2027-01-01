@@ -25,9 +25,7 @@ class FirebaseKitFirestore extends FirebaseKitService {
   /// Get the FirebaseFirestore instance
   FirebaseFirestore get firestore => _firestore ?? FirebaseFirestore.instance;
 
-  FirebaseKitFirestore({
-    this.settings,
-  });
+  FirebaseKitFirestore({this.settings});
 
   @override
   Future<void> onInit() async {
@@ -57,7 +55,9 @@ class FirebaseKitFirestore extends FirebaseKitService {
     required T Function(Map<String, dynamic> data) fromJson,
     required Map<String, dynamic> Function(T model) toJson,
   }) {
-    return firestore.collection(path).withConverter<T>(
+    return firestore
+        .collection(path)
+        .withConverter<T>(
           fromFirestore: (snapshot, _) => fromJson(snapshot.data()!),
           toFirestore: (model, _) => toJson(model),
         );
@@ -65,23 +65,26 @@ class FirebaseKitFirestore extends FirebaseKitService {
 
   /// Get all documents from a collection.
   Future<List<Map<String, dynamic>>> getAll(String path) async {
-    final QuerySnapshot<Map<String, dynamic>> snapshot =
-        await collection(path).get();
+    final QuerySnapshot<Map<String, dynamic>> snapshot = await collection(
+      path,
+    ).get();
     return snapshot.docs.map((doc) => {'id': doc.id, ...doc.data()}).toList();
   }
 
   /// Get a single document by ID.
   Future<Map<String, dynamic>?> getById(String path, String id) async {
-    final DocumentSnapshot<Map<String, dynamic>> snapshot =
-        await collection(path).doc(id).get();
+    final DocumentSnapshot<Map<String, dynamic>> snapshot = await collection(
+      path,
+    ).doc(id).get();
     if (!snapshot.exists) return null;
     return {'id': snapshot.id, ...snapshot.data()!};
   }
 
   /// Add a document to a collection.
   Future<String> add(String path, Map<String, dynamic> data) async {
-    final DocumentReference<Map<String, dynamic>> docRef =
-        await collection(path).add(data);
+    final DocumentReference<Map<String, dynamic>> docRef = await collection(
+      path,
+    ).add(data);
     return docRef.id;
   }
 
@@ -176,10 +179,9 @@ class FirebaseKitFirestore extends FirebaseKitService {
   /// Stream a collection.
   Stream<List<Map<String, dynamic>>> streamCollection(String path) {
     return collection(path).snapshots().map(
-          (snapshot) => snapshot.docs
-              .map((doc) => {'id': doc.id, ...doc.data()})
-              .toList(),
-        );
+      (snapshot) =>
+          snapshot.docs.map((doc) => {'id': doc.id, ...doc.data()}).toList(),
+    );
   }
 
   /// Stream a document.
@@ -191,9 +193,7 @@ class FirebaseKitFirestore extends FirebaseKitService {
   }
 
   /// Run a batch operation.
-  Future<void> batch(
-    Future<void> Function(WriteBatch batch) operations,
-  ) async {
+  Future<void> batch(Future<void> Function(WriteBatch batch) operations) async {
     final WriteBatch batch = firestore.batch();
     await operations(batch);
     await batch.commit();

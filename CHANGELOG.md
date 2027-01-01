@@ -1,3 +1,25 @@
+## 2.0.0 - 2027-01-01
+
+### Breaking
+- Require Flutter `>=3.44.0` and Dart `^3.12.0`
+- Require Android `minSdk` 24 (previously 23), as the new Firebase packages no longer support API 23
+- Firebase packages move to new major versions, built on Firebase iOS SDK 13 and Firebase Android SDK 35. Apps that depend on these packages directly need to update their own constraints
+
+### Changed
+- Bump `firebase_core` to `^5.3.0`
+- Bump `firebase_messaging` to `^17.2.0`
+- Bump `firebase_analytics` to `^13.2.0`
+- Bump `firebase_crashlytics` to `^6.2.0`
+- Bump `firebase_auth` to `^7.2.0`
+- Bump `cloud_firestore` to `^7.3.0`
+- Bump `service_runner` to `^1.0.4`
+- Bump `firebase_core_platform_interface` to `^8.2.0`
+- Bump `vibe_check` to `^1.0.2`
+- `FirebaseKitMessaging` continues to use the FCM token API, which `firebase_messaging` 17 deprecates in favour of `register()`. Its behavior is unchanged
+- Example app imports `package:material_ui/material_ui.dart` and requires Flutter `>=3.47.0`
+- Bump `actions/checkout` to v5 in the publish workflow
+- Reformat code with the current Dart formatter style
+
 ## 1.2.4 - 2027-01-01
 
 ### Changed

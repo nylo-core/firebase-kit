@@ -102,21 +102,25 @@ void main() {
         expect(service.onInitCalled, isFalse);
       });
 
-      test('service error in onInit() does not prevent other services',
-          () async {
-        final failingService = MockFirebaseKitService(shouldThrowOnInit: true);
-        final successService = MockFirebaseKitService();
+      test(
+        'service error in onInit() does not prevent other services',
+        () async {
+          final failingService = MockFirebaseKitService(
+            shouldThrowOnInit: true,
+          );
+          final successService = MockFirebaseKitService();
 
-        final FirebaseKit firebaseKit = await FirebaseKit.init(
-          testFirebaseOptions,
-          services: [failingService, successService],
-        );
+          final FirebaseKit firebaseKit = await FirebaseKit.init(
+            testFirebaseOptions,
+            services: [failingService, successService],
+          );
 
-        await firebaseKit.onInit();
+          await firebaseKit.onInit();
 
-        expect(failingService.onInitCalled, isFalse);
-        expect(successService.onInitCalled, isTrue);
-      });
+          expect(failingService.onInitCalled, isFalse);
+          expect(successService.onInitCalled, isTrue);
+        },
+      );
     });
 
     group('onReady()', () {
@@ -135,39 +139,45 @@ void main() {
         expect(service2.onReadyCalled, isTrue);
       });
 
-      test('service error in onReady() does not prevent other services',
-          () async {
-        final failingService = MockFirebaseKitService(shouldThrowOnReady: true);
-        final successService = MockFirebaseKitService();
+      test(
+        'service error in onReady() does not prevent other services',
+        () async {
+          final failingService = MockFirebaseKitService(
+            shouldThrowOnReady: true,
+          );
+          final successService = MockFirebaseKitService();
 
-        final FirebaseKit firebaseKit = await FirebaseKit.init(
-          testFirebaseOptions,
-          services: [failingService, successService],
-        );
+          final FirebaseKit firebaseKit = await FirebaseKit.init(
+            testFirebaseOptions,
+            services: [failingService, successService],
+          );
 
-        await firebaseKit.onReady();
+          await firebaseKit.onReady();
 
-        expect(successService.onReadyCalled, isTrue);
-      });
+          expect(successService.onReadyCalled, isTrue);
+        },
+      );
     });
 
     group('onAppReady()', () {
-      test('calls onAppReady() on all child services when initialized',
-          () async {
-        final service1 = MockFirebaseKitService();
-        final service2 = MockFirebaseKitService();
+      test(
+        'calls onAppReady() on all child services when initialized',
+        () async {
+          final service1 = MockFirebaseKitService();
+          final service2 = MockFirebaseKitService();
 
-        final FirebaseKit firebaseKit = await FirebaseKit.init(
-          testFirebaseOptions,
-          services: [service1, service2],
-        );
+          final FirebaseKit firebaseKit = await FirebaseKit.init(
+            testFirebaseOptions,
+            services: [service1, service2],
+          );
 
-        await firebaseKit.onInit();
-        await firebaseKit.onAppReady();
+          await firebaseKit.onInit();
+          await firebaseKit.onAppReady();
 
-        expect(service1.onAppReadyCalled, isTrue);
-        expect(service2.onAppReadyCalled, isTrue);
-      });
+          expect(service1.onAppReadyCalled, isTrue);
+          expect(service2.onAppReadyCalled, isTrue);
+        },
+      );
 
       test('skips if not initialized', () async {
         final service = MockFirebaseKitService();
@@ -185,22 +195,25 @@ void main() {
         expect(service.onAppReadyCalled, isFalse);
       });
 
-      test('service error in onAppReady() does not prevent other services',
-          () async {
-        final failingService =
-            MockFirebaseKitService(shouldThrowOnAppReady: true);
-        final successService = MockFirebaseKitService();
+      test(
+        'service error in onAppReady() does not prevent other services',
+        () async {
+          final failingService = MockFirebaseKitService(
+            shouldThrowOnAppReady: true,
+          );
+          final successService = MockFirebaseKitService();
 
-        final FirebaseKit firebaseKit = await FirebaseKit.init(
-          testFirebaseOptions,
-          services: [failingService, successService],
-        );
+          final FirebaseKit firebaseKit = await FirebaseKit.init(
+            testFirebaseOptions,
+            services: [failingService, successService],
+          );
 
-        await firebaseKit.onInit();
-        await firebaseKit.onAppReady();
+          await firebaseKit.onInit();
+          await firebaseKit.onAppReady();
 
-        expect(successService.onAppReadyCalled, isTrue);
-      });
+          expect(successService.onAppReadyCalled, isTrue);
+        },
+      );
     });
 
     group('getService<T>()', () {
@@ -213,8 +226,8 @@ void main() {
           services: [mockService, anotherService],
         );
 
-        final MockFirebaseKitService? retrieved =
-            firebaseKit.getService<MockFirebaseKitService>();
+        final MockFirebaseKitService? retrieved = firebaseKit
+            .getService<MockFirebaseKitService>();
 
         expect(retrieved, isNotNull);
         expect(retrieved, equals(mockService));
@@ -226,8 +239,8 @@ void main() {
           services: [],
         );
 
-        final MockFirebaseKitService? retrieved =
-            firebaseKit.getService<MockFirebaseKitService>();
+        final MockFirebaseKitService? retrieved = firebaseKit
+            .getService<MockFirebaseKitService>();
 
         expect(retrieved, isNull);
       });
@@ -241,8 +254,8 @@ void main() {
           services: [service1, service2],
         );
 
-        final MockFirebaseKitService? retrieved =
-            firebaseKit.getService<MockFirebaseKitService>();
+        final MockFirebaseKitService? retrieved = firebaseKit
+            .getService<MockFirebaseKitService>();
 
         expect(retrieved, equals(service1));
         expect(retrieved?.serviceName, equals('First'));

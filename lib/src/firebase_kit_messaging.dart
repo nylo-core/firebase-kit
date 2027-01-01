@@ -98,6 +98,8 @@ class FirebaseKitMessaging extends FirebaseKitService {
     }
 
     // Listen for token refresh
+    // The FCM token API is kept until firebase_kit adopts register().
+    // ignore: deprecated_member_use
     _messaging!.onTokenRefresh.listen((token) async {
       _token = token;
       if (onToken != null) {
@@ -108,7 +110,8 @@ class FirebaseKitMessaging extends FirebaseKitService {
     // Set up foreground message handler
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       FirebaseKitLogger.debug(
-          'Foreground message received: ${message.messageId}');
+        'Foreground message received: ${message.messageId}',
+      );
       onMessage?.call(message);
     });
 
@@ -134,7 +137,8 @@ class FirebaseKitMessaging extends FirebaseKitService {
     _initialMessage = await messaging.getInitialMessage();
     if (_initialMessage != null) {
       FirebaseKitLogger.debug(
-          'Initial message found: ${_initialMessage!.messageId}');
+        'Initial message found: ${_initialMessage!.messageId}',
+      );
     }
   }
 
@@ -177,6 +181,8 @@ class FirebaseKitMessaging extends FirebaseKitService {
         onAuthorized ?? this.onAuthorized;
     if (settings.authorizationStatus == AuthorizationStatus.authorized ||
         settings.authorizationStatus == AuthorizationStatus.provisional) {
+      // The FCM token API is kept until firebase_kit adopts register().
+      // ignore: deprecated_member_use
       final String? token = await messaging.getToken();
       _token = token;
       if (token != null && callback != null) {
@@ -185,12 +191,15 @@ class FirebaseKitMessaging extends FirebaseKitService {
     }
 
     FirebaseKitLogger.debug(
-        'Notification permission status: ${settings.authorizationStatus}');
+      'Notification permission status: ${settings.authorizationStatus}',
+    );
     return settings.authorizationStatus;
   }
 
   /// Get the current FCM token.
   Future<String?> getToken() async {
+    // The FCM token API is kept until firebase_kit adopts register().
+    // ignore: deprecated_member_use
     _token = await messaging.getToken();
     return _token;
   }
@@ -209,6 +218,8 @@ class FirebaseKitMessaging extends FirebaseKitService {
 
   /// Delete the FCM token (useful for logout).
   Future<void> deleteToken() async {
+    // The FCM token API is kept until firebase_kit adopts register().
+    // ignore: deprecated_member_use
     await messaging.deleteToken();
     _token = null;
     FirebaseKitLogger.debug('FCM token deleted');
@@ -268,6 +279,8 @@ class FirebaseKitMessaging extends FirebaseKitService {
       sound: sound,
     );
 
+    // The FCM token API is kept until firebase_kit adopts register().
+    // ignore: deprecated_member_use
     final String? token = await messaging.getToken();
     if (token != null) {
       await onToken(token);
